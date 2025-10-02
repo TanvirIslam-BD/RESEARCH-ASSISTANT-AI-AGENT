@@ -1,5 +1,5 @@
 ![Research Assistant Web UI](research_agent.png)
-# Research Assistant AI Agent with Memory
+# Research Assistant AI Agent 
 A sophisticated AI research assistant built with LangGraph that can read PDF documents and answer queries intelligently, leveraging both short-term and long-term memory systems.
 
 ## 🎯 Features
