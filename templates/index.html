@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Assistant AI - Advanced Neural Interface</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header holographic">
+            <h1>
+                <span>🤖</span>
+                RESEARCH ASSISTANT AI
+            </h1>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="docCount">0</div>
+                    <div class="stat-label">Documents</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="queryCount">0</div>
+                    <div class="stat-label">Queries</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="memoryCount">0</div>
+                    <div class="stat-label">Memory Items</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Left Sidebar: Upload & Documents -->
+            <aside class="sidebar">
+                <!-- Upload Section -->
+                <div class="card">
+                    <h2 class="card-title">
+                        PDF UPLOAD
+                    </h2>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📁</div>
+                        <p><strong>DRAG & DROP PDF</strong></p>
+                        <p class="upload-text">or click to browse files</p>
+                        <input type="file" id="fileInput" accept=".pdf" multiple>
+                        <button class="upload-btn" id="browseBtn">BROWSE</button>
+                    </div>
+                    <div class="upload-progress" id="uploadProgress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p class="progress-text" id="progressText">UPLOADING... 0%</p>
+                    </div>
+                </div>
+
+                <!-- Document List -->
+                <div class="card">
+                    <h2 class="card-title">
+                        DOCUMENTS
+                    </h2>
+                    <div class="document-list" id="documentList">
+                        <div class="empty-state">
+                            <p>NO DOCUMENTS LOADED</p>
+                            <p style="font-size: 12px; margin-top: 8px; opacity: 0.6;">Upload a PDF to begin</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center: Chat Interface -->
+            <main class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <div class="message-header">RESEARCH ASSISTANT</div>
+                            <div class="message-text">
+                                NEURAL INTERFACE INITIALIZED
+                                <br><br>
+                                <strong>SYSTEM CAPABILITIES:</strong>
+                                <ul style="margin-top: 8px; padding-left: 20px;">
+                                    <li>📄 Advanced PDF analysis and processing</li>
+                                    <li>💬 Context-aware intelligent responses</li>
+                                    <li>🧠 Short-term conversation memory</li>
+                                    <li>💾 Persistent long-term knowledge storage</li>
+                                    <li>🔍 Multi-document cross-referencing</li>
+                                    <li>📊 Automated summarization and reporting</li>
+                                </ul>
+                                <br>
+                                <strong style="color: var(--neon-cyan);">READY FOR INPUT →</strong> Upload documents and query the neural network
+                            </div>
+                            <div class="message-time" id="welcomeTime"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <div id="alertContainer"></div>
+                    <div class="chat-input-wrapper">
+                        <textarea
+                            id="chatInput"
+                            placeholder="Enter your query..."
+                            rows="1"
+                        ></textarea>
+                        <button id="sendBtn" disabled>
+                            <span>▶</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar: Memory & Analytics -->
+            <aside class="sidebar">
+                <!-- Session Info -->
+                <div class="card">
+                    <h2 class="card-title">
+                        SESSION
+                    </h2>
+                    <div style="font-size: 12px; color: var(--text-secondary); line-height: 2; font-family: 'Courier New', monospace;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; padding: 8px; background: rgba(0, 240, 255, 0.03); border-radius: 6px;">
+                            <span style="opacity: 0.7;">ID:</span>
+                            <strong id="sessionId" style="color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);">-</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; padding: 8px; background: rgba(0, 240, 255, 0.03); border-radius: 6px;">
+                            <span style="opacity: 0.7;">STATUS:</span>
+                            <strong style="color: var(--neon-green); text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);">ACTIVE</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory Stats -->
+                <div class="card">
+                    <h2 class="card-title">
+                        MEMORY
+                    </h2>
+                    <div class="memory-stats">
+                        <div class="memory-stat-item">
+                            <div class="memory-stat-value" id="shortTermCount">0/20</div>
+                            <div class="memory-stat-label">Short-Term</div>
+                        </div>
+                        <div class="memory-stat-item">
+                            <div class="memory-stat-value" id="longTermCount">0</div>
+                            <div class="memory-stat-label">Long-Term</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 16px; padding: 12px; background: rgba(0, 240, 255, 0.03); border-radius: 10px; border: 1px solid rgba(0, 240, 255, 0.15);">
+                        <div style="font-size: 11px; color: var(--text-secondary); line-height: 1.8; font-family: 'Courier New', monospace;">
+                            <div style="margin-bottom: 6px;">
+                                <span style="opacity: 0.7;">TYPE:</span>
+                                <span style="color: var(--neon-cyan); margin-left: 8px;">DUAL SYSTEM</span>
+                            </div>
+                            <div style="margin-bottom: 6px;">
+                                <span style="opacity: 0.7;">STORAGE:</span>
+                                <span style="color: var(--neon-cyan); margin-left: 8px;">CHROMADB</span>
+                            </div>
+                            <div>
+                                <span style="opacity: 0.7;">MODEL:</span>
+                                <span style="color: var(--neon-cyan); margin-left: 8px;">LLAMA 3.3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Status -->
+                <div class="card">
+                    <h2 class="card-title">
+                        SYSTEM
+                    </h2>
+                    <div style="font-size: 11px; font-family: 'Courier New', monospace;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 10px; background: rgba(0, 255, 136, 0.05); border-radius: 8px; border: 1px solid rgba(0, 255, 136, 0.2);">
+                            <span style="color: var(--text-secondary);">NEURAL NET</span>
+                            <span style="color: var(--neon-green); text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);">● ONLINE</span>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 10px; background: rgba(0, 255, 136, 0.05); border-radius: 8px; border: 1px solid rgba(0, 255, 136, 0.2);">
+                            <span style="color: var(--text-secondary);">VECTOR DB</span>
+                            <span style="color: var(--neon-green); text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);">● ONLINE</span>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px; background: rgba(0, 255, 136, 0.05); border-radius: 8px; border: 1px solid rgba(0, 255, 136, 0.2);">
+                            <span style="color: var(--text-secondary);">MEMORY SYS</span>
+                            <span style="color: var(--neon-green); text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);">● ONLINE</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
